@@ -9,7 +9,6 @@ export default function LivroForm() {
     async function submitLivroForm (event){
         event.preventDefault();
         const formData = new FormData(event.target);
-        event.target.reset();
         const insertInfo = {
             titulo: formData.get('titulo'),
             autor: formData.get('autor'),
@@ -17,14 +16,14 @@ export default function LivroForm() {
             preco: formData.get('preco'),
             estoque: formData.get('estoque'),
         };
-
+        
         console.log(insertInfo)
         try{
             const response = await fetch('http://localhost:3000/api/insert', {
                 method: 'POST',
                 headers: {
-                'Content-Type': 'application/json',
-                'Insert-Into': 'livros',
+                    'Content-Type': 'application/json',
+                    'Insert-Into': 'livros',
                 },
                 body: JSON.stringify(insertInfo),
             })
@@ -32,9 +31,11 @@ export default function LivroForm() {
                 throw new Error(`Response status: ${response.status}`);
             }
             const data = await response.json();
-            setMessage(data);
+            setMessage(data)
+            event.target.reset();
             //console.log(data);
         }catch(error){
+            setMessage({message: 'Erro, tente carregar as tabelas primeiro, antes de inserir valores'});
             console.error(error.message);
         }
     }

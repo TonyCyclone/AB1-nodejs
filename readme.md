@@ -101,7 +101,6 @@ Essas tecnologias foram escolhidas por sua simplicidade, eficiência e ampla ado
     - adicionando opções de navegação no menu topbar
 - realizar sanitização dos inputs de dados
 - retrabalhar botões de submit dos forms para serem desabilitados até que servidor responda que a inserção foi feita
-    - e apenas nesse momento limpar as entradas de dados dos formulários
     - além de já recarregar as tabelas
 - adicionar campo de id nas tabelas
 - fazer as mensagens de feedback sumirem depois de um tempo
