@@ -50,3 +50,12 @@ export const insertIntoLivros = (titulo, autor, editora, preco, estoque) =>{
     db.prepare(sql).run(titulo, autor, editora, preco, estoque)
 }
 
+export const selectFromLivros = ()=>{
+    const sql = `
+        SELECT * FROM livros;
+    `
+    const statement = db.prepare(sql)
+    const selectedData = statement.all()
+    //console.log('Selected data', selectedData);
+    return selectedData;
+}

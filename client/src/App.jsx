@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import LivroForm from './components/LivroForm/LivroForm';
+import HorizMenu from './components/HorizMenu/HorizMenu';
 
 function App() {
   const [message, setMessage] = useState({})
@@ -20,7 +21,7 @@ function App() {
   }
 
   async function startTables() {
-    // fazer mudar a página
+    // fazer aparecer botões pra cada página
     try {
       const response = await fetch('http://localhost:3000/api/create-library-tables');
       if (!response.ok){
@@ -34,18 +35,25 @@ function App() {
     }
   }
 
+  const propsHorizMenu = [
+    {
+        texto: 'Call Hello API',
+        onClick: () => callHelloApi(),
+    },
+    {
+        texto: 'Carregar tabelas',
+        onClick: () => startTables(),
+    }
+  ];
+
   return (
     <>
-      <h1>Gerenciamento de Livros da Biblioteca</h1>
-      {message && message.message}
-      <div className="card">
-        <button onClick={() => callHelloApi()}>
-          Call Hello API
-        </button>
-        <button onClick={() => startTables()}>
-          Carregar tabelas
-        </button>
-      </div>
+      <HorizMenu items={propsHorizMenu}/>
+      <h1 className='titulo'>Gerenciamento de Empréstimos de Livros</h1>
+      {message && 
+      <h3 className='titulo-response'>
+        {message.message}
+      </h3>}
       <LivroForm/>
     </>
   )

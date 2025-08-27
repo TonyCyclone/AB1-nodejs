@@ -1,0 +1,17 @@
+.data-table{
+    width: 100%;
+    table, th, td {
+        text-align: center;
+        border:1px solid black;
+    }
+    th{
+        background-color: #351a07;
+        text-transform: capitalize;
+    }
+    tr:nth-child(odd){
+        background-color: #704527;
+    }
+    tr:nth-child(even){
+        background-color: #835d3f;
+    }
+}
