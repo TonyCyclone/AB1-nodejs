@@ -1,3 +1,4 @@
 node_modules
 db/database.db-shm
 db/database.db-wal
+db/database.db
