@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import LivroForm from './components/LivroForm/LivroForm';
 
 function App() {
   const [message, setMessage] = useState({})
@@ -9,6 +8,21 @@ function App() {
   async function callHelloApi() {
     try {
       const response = await fetch('http://localhost:3000/api/hello');
+      if (!response.ok){
+        throw new Error(`Response status: ${response.status}`);
+      }
+      const data = await response.json();
+      setMessage(data);
+      console.log(data);
+    } catch (error) {
+      console.error("Error message: ", error);
+    }
+  }
+
+  async function startTables() {
+    // fazer mudar a página
+    try {
+      const response = await fetch('http://localhost:3000/api/create-library-tables');
       if (!response.ok){
         throw new Error(`HTTP error: ${response.status}`);
       }
@@ -22,27 +36,17 @@ function App() {
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
+      <h1>Gerenciamento de Livros da Biblioteca</h1>
       {message && message.message}
       <div className="card">
         <button onClick={() => callHelloApi()}>
           Call Hello API
         </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+        <button onClick={() => startTables()}>
+          Carregar tabelas
+        </button>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <LivroForm/>
     </>
   )
 }
