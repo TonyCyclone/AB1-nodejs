@@ -67,10 +67,29 @@ export const insertIntoLivros = (titulo, autor, editora, preco, estoque) => {
   db.prepare(sql).run(titulo, autor, editora, preco, estoque)
 }
 
+export const insertIntoEmprestimosSimples = (livroId, clienteNome, isPago, prazoVencimento) => {
+  const sql = `
+      INSERT INTO emprestimos_simples(id_livro, cliente_nome, is_pagamento_efetuado, data_vencimento)
+      VALUES (?, ?, ?, ?);
+    `
+
+  db.prepare(sql).run(livroId, clienteNome, (isPago ? 1 : 0), (new Date(Date.now() + prazoVencimento * 24 * 60 * 60 * 1000).toISOString().replace('T', ' ').replace(/\.\d+Z$/, '')))
+}
+
 export const selectFromLivros = () => {
   const sql = `
-        SELECT * FROM livros;
-    `
+    SELECT * FROM livros;
+  `
+  const statement = db.prepare(sql)
+  const selectedData = statement.all()
+  //console.log('Selected data', selectedData);
+  return selectedData;
+}
+
+export const selectFromEmprestimosSimples = () => {
+  const sql = `
+    SELECT * FROM emprestimos_simples;
+  `
   const statement = db.prepare(sql)
   const selectedData = statement.all()
   //console.log('Selected data', selectedData);
