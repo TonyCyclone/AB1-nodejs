@@ -1,7 +1,7 @@
 import "./Navbar.css";
 
+import { rotas } from "../../routes/RoutesDicio";
 import { Link } from "react-router";
-import { rotas } from "../../routes/AppRouter";
 
 export default function Navbar(){
     return(
