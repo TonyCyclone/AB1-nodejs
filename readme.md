@@ -1,6 +1,12 @@
-# AB1-nodejs
+# AB2-nodejs
 
-Este projeto é um protótipo de uma aplicação web para gerenciamento de empréstimos de livros, desenvolvida como avaliação 1 da disciplina de Programação WEB 1 da UFAL.
+Este projeto é um protótipo de uma aplicação web para gerenciamento de empréstimos de livros, desenvolvida como avaliação 1 e 2 da disciplina de Programação WEB 1 da UFAL.
+
+# Nota
+
+Os textos abaixo se encontram desatualizados no momento, pois as alterações entre a versão da AB1 e da AB2 não foram documentadas aqui ainda, estando registradas apenas através do histórico de commits.
+
+Em suma as alterações giram em torno da adição da funcionalidade de Empréstimos de livros.
 
 ## Objetivos
 
@@ -49,7 +55,7 @@ Essas tecnologias foram escolhidas por sua simplicidade, eficiência e ampla ado
   - `src/components/`: Componentes reutilizáveis.
     - `LivroForm/`: Formulário para cadastro de livros.
     - `DataTable/`: Tabela para exibição dos livros cadastrados.
-    - `HorizMenu/`: Menu horizontal de navegação.
+    - `Navbar/`: Menu horizontal de navegação.
 
 ## Como executar
 
