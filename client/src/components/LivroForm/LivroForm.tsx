@@ -31,7 +31,9 @@ export default function LivroForm() {
       preco: price,
       estoque: stock,
     };
-    console.log(insertInfo)
+    
+    //console.log(insertInfo)
+    
     try {
       const response = await fetch('http://localhost:3000/api/insert', {
         method: 'POST',
@@ -55,8 +57,8 @@ export default function LivroForm() {
       setStock(-1)
       setDataReload(reload => reload + 1)
     } catch (error) {
-      //test if this is working in .tsx correctly
       setMessage({ message: 'Erro, tente carregar as tabelas primeiro, antes de inserir valores' });
+      setTimeout(()=>setMessage({message:''}), 5000)
       console.error(error);
     }
   }
