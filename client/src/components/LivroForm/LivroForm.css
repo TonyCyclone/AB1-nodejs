@@ -1,62 +1,84 @@
-.livro-form{
-    margin: 20px auto;
-    width: 96%;
-    max-width: 900px;
-    padding: 20px;
-    border-style: solid;
-    border-width: 2px;
-    background-color: rgb(189, 212, 159);
-    label{
-        color: #243d1e;
-        text-shadow: 
-            0 -1px 2px rgba(211, 253, 200, 0.3),
-            2px 0 2px rgba(211, 253, 200, 0.3),
-            0 2px 2px rgba(211, 253, 200, 0.3),
-            -2px 0 2px rgba(211, 253, 200, 0.3);
-        font-size: 1.5em;
-        font-weight: bold;
-    }
-    input{
-        background-color: aliceblue;
-        border-radius: 5px;
-        border-color: rgba(128, 128, 128, 0.3);
-        padding: 0 0 0 10px;
-        color: #1e3d39;
-    }
-    label, input{
-        margin: 5px 5px 5px 0px ;
-    };
-    
+.livro-form {
+  margin: 20px auto;
+  width: 96%;
+  max-width: 900px;
+  padding: 20px;
+  border-style: solid;
+  border-width: 2px;
+  background-color: rgb(189, 212, 159);
+  font-size: 16px;
+
+  label {
+    color: #243d1e;
+    text-shadow:
+      0 -1px 2px rgba(211, 253, 200, 0.3),
+      2px 0 2px rgba(211, 253, 200, 0.3),
+      0 2px 2px rgba(211, 253, 200, 0.3),
+      -2px 0 2px rgba(211, 253, 200, 0.3);
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+
+  input {
+    background-color: aliceblue;
+    border-radius: 5px;
+    border-color: rgba(128, 128, 128, 0.3);
+    padding: 0 0 0 10px;
+    color: #1e3d39;
+  }
+
+  label,
+  input {
+    margin: 5px 5px 5px 0px;
+  }
+
+  ;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  .linha {
+    width: 100%;
     display: flex;
-    flex-wrap: wrap;
-    .linha{
-        width: 100%;
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: space-between;
-        .form-item{
-            display: flex;
-            flex-wrap: nowrap;
-            justify-content: space-between;
-            width: 100%;
-            max-width: 500px;
-        }
-        label{
-            width: auto;
-        }
-        input{
-            width: 100%;
-            max-width: 350px;
-        }
+    flex-wrap: nowrap;
+    justify-content: space-between;
+
+    .form-item {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 500px;
     }
+
+    label {
+      width: auto;
+    }
+
+    input {
+      width: 100%;
+      max-width: 350px;
+    }
+  }
+
+  @media only screen and (max-width: 576px) {
+    .linha {
+      flex-direction: column;
+    }
+  }
 }
 
-.botao-lf{
-    background-color: #3c8829;
-    margin: 5px;
-};
-.botao-lf:hover{
-    background-color: #79d163;
-    border-color: #3c8829;
-    text-shadow: 0 0 4px #3c8829;
-};
+.botao-lf {
+  background-color: #3c8829;
+  margin: 5px;
+}
+
+;
+
+.botao-lf:hover {
+  background-color: #79d163;
+  border-color: #3c8829;
+  text-shadow: 0 0 4px #3c8829;
+}
+
+;
