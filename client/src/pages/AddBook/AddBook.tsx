@@ -21,7 +21,6 @@ export default function AddBook() {
   }
 
   async function startTables() {
-    // fazer aparecer botões pra cada página
     try {
       const response = await fetch('http://localhost:3000/api/create-library-tables');
       if (!response.ok){
