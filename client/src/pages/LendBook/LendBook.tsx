@@ -11,6 +11,6 @@ export default function LendBook(){
     <h3 className='titulo'>Tabela de Livros</h3>
     <DataTable dataReloader={dataReload}/>
     <h3 className='titulo'>Formulário de Empréstimo</h3>
-    <LendingForm/>
+    <LendingForm setBooksReloader={()=>{setDataReload(reload=>reload+1)}}/>
   </>)
 }
