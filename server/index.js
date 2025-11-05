@@ -20,11 +20,6 @@ app.get('/', (req, res) => {
   res.send("Welcome to the node server!")
 });
 
-// Hello route from template
-app.get('/api/hello', (req, res) => {
-  res.json({ message: 'he.LOOOO!' });
-})
-
 // Route to create the preset tables
 app.get('/api/create-library-tables', (req, res) => {
   createLibraryTables();
