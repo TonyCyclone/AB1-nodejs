@@ -29,7 +29,7 @@ export const createLibraryTables = () => {
             data_regresso  TEXT,
             data_vencimento TEXT NOT NULL,
 
-            PRIMARY KEY (id_livro, cpf_cliente)
+            PRIMARY KEY (id_livro, cpf_cliente, data_emprestimo)
 
             FOREIGN KEY (id_livro)
                 REFERENCES livros(id) 
@@ -37,6 +37,21 @@ export const createLibraryTables = () => {
             FOREIGN KEY (cpf_cliente)
                 REFERENCES clientes(cpf)
                 ON DELETE SET NULL
+        );`
+    ,
+    `CREATE TABLE IF NOT EXISTS emprestimos_simples(
+            id_livro INTEGER NOT NULL,
+            cliente_nome TEXT NOT NULL,
+            is_pagamento_efetuado TEXT NOT NULL,
+            data_emprestimo TEXT DEFAULT CURRENT_TIMESTAMP, 
+            data_regresso  TEXT,
+            data_vencimento TEXT NOT NULL,
+
+            PRIMARY KEY (id_livro, data_emprestimo)
+
+            FOREIGN KEY (id_livro)
+                REFERENCES livros(id) 
+                ON DELETE RESTRICT
         );
     `]
   for (const sqlinho of sql) db.prepare(sqlinho).run()
