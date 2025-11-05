@@ -1,6 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-const { createLibraryTables, insertIntoLivros, selectFromLivros, insertIntoEmprestimosSimples, selectFromEmprestimosSimples } = require('./db/statements.jsx');
+const { createLibraryTables, insertIntoLivros, selectFromLivros, insertIntoEmprestimosSimples, selectFromEmprestimosSimples, updateLivroEstoque } = require('./db/statements.jsx');
 
 createLibraryTables()
 
@@ -15,18 +15,18 @@ app.use(
 
 app.use(express.json());
 
-// Route 
+// Rota home
 app.get('/', (req, res) => {
   res.send("Welcome to the node server!")
 });
 
-// Route to create the preset tables
+// Rota para criar as tabelas iniciais (no momento não utilizada pelo cliente, pois agora o servidor sempre tenta criar as tabelas quando ele é iniciado, acaso elas não existam mais)
 app.get('/api/create-library-tables', (req, res) => {
   createLibraryTables();
   res.json({ message: 'Tabelas carregadas' });
 })
 
-// Route to handle inserting to the database, currently only for livros
+// Rota para lidar com pedidos de inserção no banco de dados
 app.post('/api/insert', (req, res) => {
   const insertInto = req.header('Insert-Into');
   const body = req.body;
@@ -37,8 +37,25 @@ app.post('/api/insert', (req, res) => {
       var message = 'Insert feito';
       break;
     case 'emprestimos_simples':
-      insertIntoEmprestimosSimples(body.idLivro, body.clienteNome, body.isPago, body.prazoVencimento)
-      var message = 'Insert feito';
+      try {
+        const result=updateLivroEstoque(body.idLivro, '-')
+        console.log(result)
+        insertIntoEmprestimosSimples(body.idLivro, body.clienteNome, body.isPago, body.prazoVencimento)
+        var message = 'Insert feito';
+      } catch (error) {
+        console.error('Log de erro:', error)
+        switch(error.message){
+          case 'CHECK constraint failed: estoque>=0':
+            var message = 'Erro: Estoque zerado, portanto é impossível registrar este empréstimo. Verifique se o número especificado realmente corresponde ao que desejas.'
+            break;
+          case 'FOREIGN KEY constraint failed':
+            var message = 'Erro: Livro não encontrado nos registros. Verifique se o número especificado realmente corresponde ao que desejas.'
+            break;
+          default:
+            var message = error.message
+            break;
+        }
+      }
       break;
     default:
       var message = 'Tabela inexistente';

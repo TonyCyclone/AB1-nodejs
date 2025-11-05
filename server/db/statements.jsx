@@ -11,7 +11,7 @@ export const createLibraryTables = () => {
             autor TEXT NOT NULL,
             editora TEXT NOT NULL,
             preco REAL NOT NULL,
-            estoque INTEGER NOT NULL
+            estoque INTEGER NOT NULL CHECK(estoque>=0)
         );`
     ,
     `CREATE TABLE IF NOT EXISTS clientes(
@@ -74,6 +74,22 @@ export const insertIntoEmprestimosSimples = (livroId, clienteNome, isPago, prazo
     `
 
   db.prepare(sql).run(livroId, clienteNome, (isPago ? 1 : 0), (new Date(Date.now() + prazoVencimento * 24 * 60 * 60 * 1000).toISOString().replace('T', ' ').replace(/\.\d+Z$/, '')))
+}
+
+export const updateLivroEstoque = (id, sinal) => {
+  if (sinal !== '+' && sinal !== '-') throw new Error("Operação ou é de soma (sinal +) ou de subtração (sinal -).")
+
+  if (sinal === '+') {
+    const sql = `UPDATE livros SET estoque = estoque + 1 WHERE id = ?;`
+    const result = db.prepare(sql).run(id)
+    return result.changes
+  }
+  else {
+    // only decrement if estoque > 0 to respect CHECK(estoque>=0)
+    const sql = `UPDATE livros SET estoque = estoque - 1 WHERE id = ?;`
+    const result = db.prepare(sql).run(id)
+    return result.changes
+  }
 }
 
 export const selectFromLivros = () => {
