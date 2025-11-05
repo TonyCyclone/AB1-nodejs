@@ -66,19 +66,19 @@
       flex-direction: column;
     }
   }
+  
+  .botao-lf {
+    background-color: #3c8829;
+    margin: 5px;
+  }
+  
+  ;
+  
+  .botao-lf:hover {
+    background-color: #79d163;
+    border-color: #3c8829;
+    text-shadow: 0 0 4px #3c8829;
+  }
+  
+  ;
 }
-
-.botao-lf {
-  background-color: #3c8829;
-  margin: 5px;
-}
-
-;
-
-.botao-lf:hover {
-  background-color: #79d163;
-  border-color: #3c8829;
-  text-shadow: 0 0 4px #3c8829;
-}
-
-;
