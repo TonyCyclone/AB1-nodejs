@@ -1,9 +1,10 @@
 import Database from 'better-sqlite3';
-const db = new Database('./db/database.db', {verbose: console.log});
+const db = new Database('./db/database.db', { verbose: console.log });
 db.pragma('journal_mode = WAL')
 
 export const createLibraryTables = () => {
-    const sql = [`
+  console.log('Creating tables if they didn\'t exist before')
+  const sql = [`
         CREATE TABLE IF NOT EXISTS livros(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             titulo TEXT NOT NULL,
@@ -12,15 +13,15 @@ export const createLibraryTables = () => {
             preco REAL NOT NULL,
             estoque INTEGER NOT NULL
         );`
-        ,
-        `CREATE TABLE IF NOT EXISTS clientes(
+    ,
+    `CREATE TABLE IF NOT EXISTS clientes(
             cpf TEXT PRIMARY KEY NOT NULL,
             nome TEXT NOT NULL,
             endereco TEXT NOT NULL,
             pontuacao INTEGER NOT NULL DEFAULT 100
         );`
-        ,
-        `CREATE TABLE IF NOT EXISTS emprestimos(
+    ,
+    `CREATE TABLE IF NOT EXISTS emprestimos(
             id_livro INTEGER NOT NULL,
             cpf_cliente TEXT NOT NULL,
             is_pagamento_efetuado TEXT NOT NULL,
@@ -38,24 +39,25 @@ export const createLibraryTables = () => {
                 ON DELETE SET NULL
         );
     `]
-    for (const sqlinho of sql) db.prepare(sqlinho).run()
+  for (const sqlinho of sql) db.prepare(sqlinho).run()
+  console.log('Tables created if they didn\'t exist before')
 }
 
-export const insertIntoLivros = (titulo, autor, editora, preco, estoque) =>{
-    const sql = `
+export const insertIntoLivros = (titulo, autor, editora, preco, estoque) => {
+  const sql = `
         INSERT INTO livros(titulo, autor, editora, preco, estoque)
         VALUES (?, ?, ?, ?, ?);
     `
-    
-    db.prepare(sql).run(titulo, autor, editora, preco, estoque)
+
+  db.prepare(sql).run(titulo, autor, editora, preco, estoque)
 }
 
-export const selectFromLivros = ()=>{
-    const sql = `
+export const selectFromLivros = () => {
+  const sql = `
         SELECT * FROM livros;
     `
-    const statement = db.prepare(sql)
-    const selectedData = statement.all()
-    //console.log('Selected data', selectedData);
-    return selectedData;
+  const statement = db.prepare(sql)
+  const selectedData = statement.all()
+  //console.log('Selected data', selectedData);
+  return selectedData;
 }
