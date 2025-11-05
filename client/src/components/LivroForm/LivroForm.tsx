@@ -129,7 +129,7 @@ export default function LivroForm() {
         </div>
       </form>
       {message &&
-        <h3 className='titulo-response'>
+        <h3 className='titulo'>
           {message.message}
         </h3>}
       <DataTable dataReloader={dataReload} />
