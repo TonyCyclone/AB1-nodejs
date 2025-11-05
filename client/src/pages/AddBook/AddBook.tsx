@@ -23,6 +23,7 @@ export default function AddBook() {
   /* should this be moved to DataTable.tsx? after all this is responsible to the creation of the DataTable if there isn't one
     welp, after much deliberation, it will be added to Navbar just as it was in the HorizMenu
   */
+  // nope, moved to server side
   /*
   async function startTables() {
     try {
@@ -53,8 +54,7 @@ export default function AddBook() {
   return (
     <>
       <Navbar/>
-      {/*<HorizMenu items={propsHorizMenu}/>*/}
-      <h1 className='titulo'>Gerenciamento de Empréstimos de Livros</h1>
+      <h1 className='titulo'>Cadastro de Livros</h1>
       {message && 
       <h3 className='titulo-response'>
         
