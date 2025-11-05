@@ -117,9 +117,6 @@ export default function LendingForm({setBooksReloader = ()=>{}}) {
         <h3 className='titulo'>
           {message.message}
         </h3>}
-      {/*
-      actually, a few tweaks in DataTable and we can make LendTable go bye bye
-      */}
       <LendTable dataReloader={dataReload} />
     </>
   )

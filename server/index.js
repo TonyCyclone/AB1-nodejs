@@ -66,7 +66,7 @@ app.post('/api/insert', (req, res) => {
   res.json({ message: message });
 })
 
-// Route to do SELECT * FROM X queries, currently only for livros
+// Rota para lidar com requisições de leituras das tabelas
 app.post('/api/select', (req, res) => {
   const selectFrom = req.header('Select-From');
   switch (selectFrom) {
