@@ -4,11 +4,11 @@ import './DataTable.css'
 function DataTable({dataReloader = 0}) {
   // início do escopo da função
   const tableTemplate = [
-    ["---", "---", "---", "---", "---"],
-    ["---", "---", "---", "---", "---"],
-    ["---", "---", "---", "---", "---"]
+    ["---", "---", "---", "---", "---", "---"],
+    ["---", "---", "---", "---", "---", "---"],
+    ["---", "---", "---", "---", "---", "---"]
   ];
-  const [tableHead, setTableHead] = useState(['título', 'autor', 'editora', 'preço', 'estoque'])
+  const [tableHead, setTableHead] = useState(['nº registro', 'título', 'autor', 'editora', 'preço', 'estoque'])
   const [tableRows, setTableRows] = useState(tableTemplate)
 
   // a princípio, utilizado apenas em showTable(), logo abaixo

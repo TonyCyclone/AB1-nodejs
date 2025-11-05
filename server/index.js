@@ -53,6 +53,7 @@ app.post('/api/select', (req, res) => {
     case 'livros':
       var selectedData = selectFromLivros();
       selectedData = selectedData.map(item => [
+        item.id,
         item.titulo,
         item.autor,
         item.editora,
