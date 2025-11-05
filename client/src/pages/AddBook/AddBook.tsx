@@ -20,37 +20,6 @@ export default function AddBook() {
     }
   }
 
-  /* should this be moved to DataTable.tsx? after all this is responsible to the creation of the DataTable if there isn't one
-    welp, after much deliberation, it will be added to Navbar just as it was in the HorizMenu
-  */
-  // nope, moved to server side
-  /*
-  async function startTables() {
-    try {
-      const response = await fetch('http://localhost:3000/api/create-library-tables');
-      if (!response.ok){
-        throw new Error(`HTTP error: ${response.status}`);
-      }
-      const data = await response.json();
-      setMessage(data);
-      console.log(data);
-    } catch (error) {
-      console.error("Error message: ", error);
-    }
-  }
-  */
-/* no longer needed as HorizMenu is departing, problably
-  const propsHorizMenu = [
-    {
-        texto: 'Call Hello API',
-        onClick: () => callHelloApi(),
-    },
-    {
-        texto: 'Carregar tabelas',
-        onClick: () => startTables(),// DataTable.tsx
-    }
-  ];
-*/
   return (
     <>
       <Navbar/>
