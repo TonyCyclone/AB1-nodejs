@@ -1,0 +1,74 @@
+import { useEffect, useState } from 'react';
+import './DataTable.css'
+
+function DataTable({dataReloader = 0}) {
+  // início do escopo da função
+
+  const [tableHead, setTableHead] = useState(['título', 'autor', 'editora', 'preço', 'estoque'])
+  const [tableRows, setTableRows] = useState([
+    ["---", "---", "---", "---", "---"],
+    ["---", "---", "---", "---", "---"],
+    ["---", "---", "---", "---", "---"]
+  ])
+
+  // a princípio, utilizado apenas em showTable(), logo abaixo
+  const reqSelectFromLivro = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/api/select', {
+        method: 'POST',
+        headers: {
+          'Select-From': 'livros',
+        }
+      });
+      if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+      }
+      const data = await response.json();
+      //console.log(data);
+      return data;
+    } catch (error) {
+      console.error("Error message: ", error);
+    }
+  }
+
+  const showTable = async () => {
+    const data = await reqSelectFromLivro();
+    setTableRows(data || []);
+  }
+
+  useEffect(
+    ()=>{
+      showTable();
+      //console.log('this have run')
+    },
+    [dataReloader]
+  )
+
+  return (
+    <>
+      <table className='data-table'>
+        <thead>
+          <tr>
+            {tableHead.map((head, idx) => (
+              <th key={idx}>{head}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            tableRows.map((row, key) => (
+              <tr key={key}>
+                {row.map((column, key2) => (
+                  <td key={key2}>
+                    {column}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </>
+  )
+}
+export default DataTable;

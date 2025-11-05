@@ -13,14 +13,15 @@ export default function LivroForm() {
   const [stock, setStock] = useState(0)
   
   const [message, setMessage] = useState({message: ''})
-  const [tableRows, setTableRows] = useState([])
+  
+  const [dataReload, setDataReload] = useState(0)
 
   async function submitLivroForm (event: React.FormEvent){
     event.preventDefault();
     
     if(!(title && author && publisher && price && stock)){
       setMessage({message: 'Existe campo vazio no formulário, quando todos estiverem preenchidos, tente de novo'})
-      setInterval(()=>{setMessage({message: ''})}, 5000)
+      setTimeout(()=>{setMessage({message: ''})}, 5000)
       console.log('Campos vazios')
       return;
     }
@@ -47,50 +48,23 @@ export default function LivroForm() {
       }
       const data = await response.json();
       setMessage(data)
-      setInterval(()=>{setMessage({message: ''})}, 5000)
+      setTimeout(()=>{setMessage({message: ''})}, 5000)
       
       setTitle('')
       setAuthor('')
       setPublisher('')
       setPrice(0.0)
       setStock(0)
+      setDataReload(reload => reload + 1)
     }catch(error){
       //test if this is working in .tsx correctly
       setMessage({message: 'Erro, tente carregar as tabelas primeiro, antes de inserir valores'});
       console.error(error);
     }
   }
-  
-  const reqSelectFromLivro = async ()=>{
-      try {
-          const response = await fetch('http://localhost:3000/api/select',{
-              method: 'POST',
-              headers:{
-                  'Select-From': 'livros',
-              }
-          });
-          if (!response.ok){
-              throw new Error(`Response status: ${response.status}`);
-          }
-          const data = await response.json();
-          //console.log(data);
-          return data;
-      } catch (error) {
-          console.error("Error message: ", error);
-      }
-  }
-
-  async function showTable() {
-      const data = await reqSelectFromLivro();
-      setTableRows(data || []);
-  }
 
   return (
   <>
-    {message && 
-    <h3 className='titulo-response'>
-      {message.message}
-    </h3>}
     <form className='livro-form' onSubmit={submitLivroForm}>
       <div className='linha'>
         <div className='form-item'>
@@ -154,8 +128,11 @@ export default function LivroForm() {
         <button className='botao-lf' type='submit'>Cadastrar</button>
       </div>
     </form>
-    <button className='botao-lf' onClick={()=>showTable()}>(Re)Carregar tabela de livros ↻</button>
-    <DataTable tableHead={['título', 'autor', 'editora', 'preço', 'estoque']} tableRows={tableRows}/>
+    {message && 
+    <h3 className='titulo-response'>
+      {message.message}
+    </h3>}
+    <DataTable dataReloader = {dataReload}/>
   </>
   )
 };
