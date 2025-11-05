@@ -8,7 +8,7 @@ function DataTable({dataReloader = 0}) {
     ["---", "---", "---", "---", "---", "---"],
     ["---", "---", "---", "---", "---", "---"]
   ];
-  const [tableHead, setTableHead] = useState(['nº registro', 'título', 'autor', 'editora', 'preço', 'estoque'])
+  const tableHead = ['nº registro', 'título', 'autor', 'editora', 'preço', 'estoque']
   const [tableRows, setTableRows] = useState(tableTemplate)
 
   // a princípio, utilizado apenas em showTable(), logo abaixo
@@ -33,7 +33,12 @@ function DataTable({dataReloader = 0}) {
 
   const showTable = async () => {
     const data = await reqSelectFromLivro();
-    setTableRows(data || tableTemplate);
+    if(data){
+     setTableRows(data.length>0?data:tableTemplate) 
+    }
+    else{
+      setTableRows(tableTemplate);
+    }
   }
 
   useEffect(

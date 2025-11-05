@@ -18,7 +18,7 @@ export default function LendTable({dataReloader = 0}) {
   const [tableRows, setTableRows] = useState(tableTemplate)
 
   // a princípio, utilizado apenas em showTable(), logo abaixo
-  const reqSelectFromLivro = async () => {
+  const reqSelectFromEmprestimosSimples= async () => {
     try {
       const response = await fetch('http://localhost:3000/api/select', {
         method: 'POST',
@@ -38,8 +38,13 @@ export default function LendTable({dataReloader = 0}) {
   }
 
   const showTable = async () => {
-    const data = await reqSelectFromLivro();
-    setTableRows(data || tableTemplate);
+    const data = await reqSelectFromEmprestimosSimples();
+    if(data){
+     setTableRows(data.length>0?data:tableTemplate) 
+    }
+    else{
+      setTableRows(tableTemplate);
+    }
   }
 
   useEffect(
