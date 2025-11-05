@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './LendingForm.css'
 import LendTable from '../LendTable/LendTable'
 
-export default function LendingForm() {
+export default function LendingForm({setBooksReloader = ()=>{}}) {
   const [livroId, setLivroId] = useState(-1)
   const [clienteNome, setClienteNome] = useState('')
   const [isPago, setIsPago] = useState(false)
@@ -45,7 +45,7 @@ export default function LendingForm() {
       }
       const data = await response.json();
       setMessage(data)
-      setTimeout(() => { setMessage({ message: '' }) }, 5000)
+      setTimeout(() => { setMessage({ message: '' }) }, 10000)
 
       setLivroId(-1)
       setClienteNome('')
@@ -53,6 +53,7 @@ export default function LendingForm() {
       setPrazoVencimento(-1)
 
       setDataReload(reload => reload + 1)
+      setBooksReloader()
     } catch (error) {
       setMessage({ message: 'Erro, olhe o console para detalhes' });
       setTimeout(() => setMessage({ message: '' }), 5000)
@@ -113,7 +114,7 @@ export default function LendingForm() {
         <button className='botao-lf' type='submit'>Cadastrar</button>
       </form>
       {message &&
-        <h3 className='titulo-response'>
+        <h3 className='titulo'>
           {message.message}
         </h3>}
       {/*
