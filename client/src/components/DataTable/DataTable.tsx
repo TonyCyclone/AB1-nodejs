@@ -3,13 +3,13 @@ import './DataTable.css'
 
 function DataTable({dataReloader = 0}) {
   // início do escopo da função
-
-  const [tableHead, setTableHead] = useState(['título', 'autor', 'editora', 'preço', 'estoque'])
-  const [tableRows, setTableRows] = useState([
+  const tableTemplate = [
     ["---", "---", "---", "---", "---"],
     ["---", "---", "---", "---", "---"],
     ["---", "---", "---", "---", "---"]
-  ])
+  ];
+  const [tableHead, setTableHead] = useState(['título', 'autor', 'editora', 'preço', 'estoque'])
+  const [tableRows, setTableRows] = useState(tableTemplate)
 
   // a princípio, utilizado apenas em showTable(), logo abaixo
   const reqSelectFromLivro = async () => {
@@ -27,13 +27,13 @@ function DataTable({dataReloader = 0}) {
       //console.log(data);
       return data;
     } catch (error) {
-      console.error("Error message: ", error);
+      console.error(error);
     }
   }
 
   const showTable = async () => {
     const data = await reqSelectFromLivro();
-    setTableRows(data || []);
+    setTableRows(data || tableTemplate);
   }
 
   useEffect(
