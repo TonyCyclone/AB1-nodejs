@@ -3,16 +3,9 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
-}
-
-.titulo{
-  color: #fffcfa;
-  text-shadow: 0px 2px 2px #1f1d1c ;
-}
-.titulo-response{
-  color: #fffcfa;
-  text-shadow:    0px 2px 1px #ffa97f,
-    0px -2px 1px #ffa97f,
-    2px 0px 1px #ffa97f,
-    -2px 0px 1px #ffa97f ;
+  
+  .titulo{
+    color: #fffcfa;
+    text-shadow: 0px 2px 2px #1f1d1c ;
+  }
 }
